@@ -1,0 +1,21 @@
+name: Check documentation book
+on:
+  push:
+    branches: ["tmp/ci-*"]
+permissions:
+  contents: read
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@ee0669bd1cc54295c223e0bb666b733df41de1c5
+      - name: Install book tools
+        run: |
+          mkdir -p mdbook
+          curl -sSL -o "$RUNNER_TEMP/mdbook.tar.gz" https://github.com/rust-lang/mdBook/releases/download/v0.4.21/mdbook-v0.4.21-x86_64-unknown-linux-gnu.tar.gz
+          tar -xzf "$RUNNER_TEMP/mdbook.tar.gz" -C mdbook
+          echo "$PWD/mdbook" >> "$GITHUB_PATH"
+          cargo install --version 1.8.0 mdbook-admonish
+      - name: Build book
+        run: mdbook build -d book/ docs/

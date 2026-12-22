@@ -44,5 +44,6 @@
   - [Networking customizations](./managed/networking.md)
   - [Features](./managed/features.md)
 - [Reference](./reference/reference.md)
+  - [Troubleshooting ownership tags](./reference/ownership-tags.md)
   - [API Reference](./reference/api-reference.md)
   - [Glossary](./reference/glossary.md)
